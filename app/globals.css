@@ -1000,7 +1000,8 @@
       overflow: hidden;
       border-radius: 8px;
       background: #f7fbf8;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(197, 215, 211, 0.95);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 36px rgba(37, 49, 59, 0.08);
     }
 
     .map-illustration {
@@ -1009,9 +1010,24 @@
       display: block;
     }
 
+    .map-blocks rect,
+    .map-blocks path,
+    .map-blocks circle {
+      vector-effect: non-scaling-stroke;
+    }
+
     .map-label {
       fill: #2e4653;
-      font: 700 15px "Microsoft YaHei", "PingFang SC", sans-serif;
+      font: 800 15px "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .map-road-label {
+      fill: #273b45;
+      font: 900 16px "Microsoft YaHei", "PingFang SC", sans-serif;
+      paint-order: stroke;
+      stroke: rgba(255, 253, 248, 0.78);
+      stroke-width: 4px;
+      stroke-linejoin: round;
     }
 
     .map-small {
@@ -1019,9 +1035,42 @@
       font: 600 12px "Microsoft YaHei", "PingFang SC", sans-serif;
     }
 
+    .map-route-text {
+      fill: #2e7f71;
+      font: 800 12px "Microsoft YaHei", "PingFang SC", sans-serif;
+      paint-order: stroke;
+      stroke: rgba(255, 253, 248, 0.88);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .map-crosswalk path {
+      fill: none;
+      stroke: #fffdf8;
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .map-walk-route {
+      fill: none;
+      stroke: #2e7f71;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 2 10;
+    }
+
     .map-store-text {
       fill: #25313b;
       font: 900 16px "Microsoft YaHei", "PingFang SC", sans-serif;
+      paint-order: stroke;
+      stroke: rgba(255, 253, 248, 0.86);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .map-legend text {
+      fill: #40505a;
+      font: 800 12px "Microsoft YaHei", "PingFang SC", sans-serif;
     }
 
     .route-list {
