@@ -271,49 +271,72 @@ const pageMarkup = String.raw`
         <h2>附近家长常来的理由。</h2>
         <p>我们把“洗得干净”做成基础，把“宠物愿意再来”当作目标。</p>
       </div>
-      <div class="reviews">
-        <article class="review-card">
+      <div class="reviews-showcase">
+        <aside class="review-summary" aria-label="用户评价概览">
+          <span>真实到店反馈</span>
+          <strong>4.9</strong>
           <div class="stars">★★★★★</div>
-          <h3>小柴第一次没发抖</h3>
-          <p>护理师会先陪它熟悉环境，吹风也分阶段来。回家毛很蓬，脚底也修得干净。</p>
-          <strong>豆豆家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>长毛猫开结很细</h3>
-          <p>没有硬扯毛，能保留的毛都保留了，还告诉我平时怎么梳背部和腋下。</p>
-          <strong>花卷家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>护理记录很安心</h3>
-          <p>每次都会提醒耳朵和皮肤状态，老年犬来洗也不会赶时间。</p>
-          <strong>可乐家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>比熊造型很自然</h3>
-          <p>没有剪成千篇一律的圆球，会先问平时活动习惯，脸部修得清爽又可爱。</p>
-          <strong>年糕家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>敏感皮也能放心</h3>
-          <p>提前确认浴液和皮肤状况，洗完没有泛红，还给了回家后的观察建议。</p>
-          <strong>芋圆家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>寄养等待很省心</h3>
-          <p>洗护结束后临时多等了半小时，店员会发照片，独立休息位也很干净。</p>
-          <strong>布丁家长</strong>
-        </article>
-        <article class="review-card">
-          <div class="stars">★★★★★</div>
-          <h3>大型犬也很稳</h3>
-          <p>金毛吹干很费时间，护理师没有催，脚垫和尾根这些细节都清理到了。</p>
-          <strong>闪电家长</strong>
-        </article>
+          <p>近 30 天复购与转介绍占比持续提升，评价集中在护理节奏温和、环境干净和反馈细致。</p>
+          <div class="review-metrics">
+            <div><b>96%</b><small>愿意推荐</small></div>
+            <div><b>72%</b><small>老客预约</small></div>
+          </div>
+        </aside>
+
+        <div class="review-carousel" aria-roledescription="carousel" aria-label="用户评价轮播">
+          <div class="reviews-viewport">
+            <div class="reviews-track">
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>小柴第一次没发抖</h3>
+                <p>护理师会先陪它熟悉环境，吹风也分阶段来。回家毛很蓬，脚底也修得干净。</p>
+                <strong>豆豆家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>长毛猫开结很细</h3>
+                <p>没有硬扯毛，能保留的毛都保留了，还告诉我平时怎么梳背部和腋下。</p>
+                <strong>花卷家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>护理记录很安心</h3>
+                <p>每次都会提醒耳朵和皮肤状态，老年犬来洗也不会赶时间。</p>
+                <strong>可乐家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>比熊造型很自然</h3>
+                <p>没有剪成千篇一律的圆球，会先问平时活动习惯，脸部修得清爽又可爱。</p>
+                <strong>年糕家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>敏感皮也能放心</h3>
+                <p>提前确认浴液和皮肤状况，洗完没有泛红，还给了回家后的观察建议。</p>
+                <strong>芋圆家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>寄养等待很省心</h3>
+                <p>洗护结束后临时多等了半小时，店员会发照片，独立休息位也很干净。</p>
+                <strong>布丁家长</strong>
+              </article>
+              <article class="review-card">
+                <div class="stars">★★★★★</div>
+                <h3>大型犬也很稳</h3>
+                <p>金毛吹干很费时间，护理师没有催，脚垫和尾根这些细节都清理到了。</p>
+                <strong>闪电家长</strong>
+              </article>
+            </div>
+          </div>
+
+          <div class="review-controls" aria-label="轮播控制">
+            <button class="review-arrow review-prev" type="button" aria-label="上一条评价">‹</button>
+            <div class="review-dots" aria-label="选择评价"></div>
+            <button class="review-arrow review-next" type="button" aria-label="下一条评价">›</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -499,6 +522,97 @@ export default function Home() {
 
     form.addEventListener("submit", handleSubmit);
     return () => form.removeEventListener("submit", handleSubmit);
+  }, []);
+
+  useEffect(() => {
+    const carousel = pageRef.current?.querySelector<HTMLElement>(".review-carousel");
+    const track = carousel?.querySelector<HTMLElement>(".reviews-track");
+    const slides = Array.from(carousel?.querySelectorAll<HTMLElement>(".review-card") ?? []);
+    const dotsWrap = carousel?.querySelector<HTMLElement>(".review-dots");
+    const prev = carousel?.querySelector<HTMLButtonElement>(".review-prev");
+    const next = carousel?.querySelector<HTMLButtonElement>(".review-next");
+
+    if (!carousel || !track || !dotsWrap || !prev || !next || slides.length === 0) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+    let timer: number | undefined;
+
+    dotsWrap.innerHTML = "";
+    const dots = slides.map((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "review-dot";
+      dot.setAttribute("aria-label", `查看第 ${index + 1} 条评价`);
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("is-active", slideIndex === current);
+        slide.setAttribute("aria-hidden", String(slideIndex !== current));
+      });
+      dots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("is-active", dotIndex === current);
+        dot.setAttribute("aria-current", dotIndex === current ? "true" : "false");
+      });
+    };
+
+    const stop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const start = () => {
+      if (!prefersReducedMotion && !timer) {
+        timer = window.setInterval(() => show(current + 1), 4200);
+      }
+    };
+
+    const handlePrev = () => {
+      show(current - 1);
+      stop();
+      start();
+    };
+    const handleNext = () => {
+      show(current + 1);
+      stop();
+      start();
+    };
+
+    prev.addEventListener("click", handlePrev);
+    next.addEventListener("click", handleNext);
+    carousel.addEventListener("mouseenter", stop);
+    carousel.addEventListener("mouseleave", start);
+    carousel.addEventListener("focusin", stop);
+    carousel.addEventListener("focusout", start);
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        show(index);
+        stop();
+        start();
+      });
+    });
+
+    show(0);
+    start();
+
+    return () => {
+      stop();
+      prev.removeEventListener("click", handlePrev);
+      next.removeEventListener("click", handleNext);
+      carousel.removeEventListener("mouseenter", stop);
+      carousel.removeEventListener("mouseleave", start);
+      carousel.removeEventListener("focusin", stop);
+      carousel.removeEventListener("focusout", start);
+    };
   }, []);
 
   return <div ref={pageRef} dangerouslySetInnerHTML={{ __html: pageMarkup }} />;
