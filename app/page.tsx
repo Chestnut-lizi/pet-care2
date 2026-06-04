@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 
@@ -467,8 +467,12 @@ const pageMarkup = String.raw`
           </select>
         </div>
         <div class="field">
+          <label for="arrivalTime">预计到店时间</label>
+          <input id="arrivalTime" name="arrivalTime" type="time" value="09:00" aria-label="预计到店时间，默认每天早上九点" />
+        </div>
+        <div class="field">
           <label for="message">备注</label>
-          <textarea id="message" name="message" placeholder="过敏史、造型偏好、可到店时间"></textarea>
+          <textarea id="message" name="message" placeholder="过敏史、造型偏好、补充说明"></textarea>
         </div>
         <button class="btn btn-primary" type="submit">提交预约</button>
       </form>
