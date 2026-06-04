@@ -156,9 +156,9 @@ const pageMarkup = String.raw`
     <section id="why" class="band">
       <div class="why">
         <div class="photo-stack">
-          <img src="assets/store-interior-reception.png" alt="暖爪宠物店前台接待与用品陈列区" />
-          <img src="assets/store-interior-grooming.png" alt="玻璃隔断内的洗护护理与美容操作区" />
-          <img src="assets/store-interior-boarding.png" alt="短时寄养与宠物放松休息区" />
+          <img src="/assets/store-interior-reception.png" alt="暖爪宠物店前台接待与用品陈列区" />
+          <img src="/assets/store-interior-grooming.png" alt="玻璃隔断内的洗护护理与美容操作区" />
+          <img src="/assets/store-interior-boarding.png" alt="短时寄养与宠物放松休息区" />
         </div>
         <div>
           <div class="section-head">
@@ -200,7 +200,7 @@ const pageMarkup = String.raw`
       <div class="environment-grid">
         <div class="environment-plan" aria-label="暖爪宠物洗护店空间分区示意图">
           <figure class="environment-art">
-            <img src="assets/pet-shop-environment-ai.png" alt="温馨可爱的宠物店空间插画，包含接待区、玻璃洗护间、美容台、用品货架、消毒柜和寄养休息区" />
+            <img src="/assets/pet-shop-environment-ai.png" alt="温馨可爱的宠物店空间插画，包含接待区、玻璃洗护间、美容台、用品货架、消毒柜和寄养休息区" />
             <figcaption>AI 绘制的暖爪门店空间示意：接待、洗护、美容、用品陈列与寄养休息区保持分区清晰。</figcaption>
           </figure>
         </div>
@@ -546,6 +546,7 @@ const pageMarkup = String.raw`
           <textarea id="message" name="message" placeholder="过敏史、造型偏好、可到店时间"></textarea>
         </div>
         <button class="btn btn-primary" type="submit">提交预约</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -562,14 +563,17 @@ export default function Home() {
   useEffect(() => {
     const form = pageRef.current?.querySelector<HTMLFormElement>("form.form");
     const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const status = form?.querySelector<HTMLElement>(".form-status");
 
-    if (!form || !button) {
+    if (!form || !button || !status) {
       return;
     }
 
     const handleSubmit = (event: SubmitEvent) => {
       event.preventDefault();
       button.textContent = "已收到预约";
+      button.setAttribute("disabled", "true");
+      status.textContent = "预约信息已记录，门店会在营业时间内联系确认。";
     };
 
     form.addEventListener("submit", handleSubmit);

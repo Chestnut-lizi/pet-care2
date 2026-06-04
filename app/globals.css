@@ -1,4 +1,4 @@
-﻿:root {
+:root {
       --ink: #25313b;
       --muted: #64727e;
       --line: #dde7e7;
@@ -106,7 +106,7 @@
       padding: clamp(42px, 7vw, 88px) clamp(18px, 5vw, 72px) 44px;
       background:
         linear-gradient(102deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 253, 248, 0.9) 44%, rgba(255, 253, 248, 0.55) 68%, rgba(238, 247, 244, 0.28) 100%),
-        url("https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=85") center right / cover;
+        url("/assets/store-interior-reception.png") center right / cover;
     }
 
     .hero-content {
@@ -194,6 +194,13 @@
     .btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 26px rgba(37, 49, 59, 0.15);
+    }
+
+    .btn:disabled {
+      cursor: default;
+      opacity: 0.76;
+      transform: none;
+      box-shadow: none;
     }
 
     .btn-primary {
@@ -493,27 +500,6 @@
       border-radius: 8px;
       background: linear-gradient(145deg, #fffdf8 0%, #edf8f4 100%);
       box-shadow: var(--shadow);
-    }
-
-    .store-map {
-      width: 100%;
-      min-height: 500px;
-      display: block;
-    }
-
-    .store-zone-title {
-      fill: #25313b;
-      font: 900 17px "Microsoft YaHei", "PingFang SC", sans-serif;
-    }
-
-    .store-zone-note {
-      fill: #64727e;
-      font: 700 12px "Microsoft YaHei", "PingFang SC", sans-serif;
-    }
-
-    .store-small-label {
-      fill: #31544d;
-      font: 900 13px "Microsoft YaHei", "PingFang SC", sans-serif;
     }
 
     .environment-art {
@@ -885,29 +871,6 @@
       border-top: 1px solid rgba(221, 231, 231, 0.9);
     }
 
-    .booking::before {
-      content: "";
-      position: absolute;
-      inset: 36px auto auto clamp(18px, 5vw, 72px);
-      z-index: -1;
-      width: min(38vw, 420px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(111, 189, 167, 0.2), rgba(111, 189, 167, 0) 68%);
-    }
-
-    .booking::after {
-      content: "";
-      position: absolute;
-      right: clamp(18px, 5vw, 72px);
-      bottom: -120px;
-      z-index: -1;
-      width: min(34vw, 360px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(241, 139, 119, 0.18), rgba(241, 139, 119, 0) 68%);
-    }
-
     .booking .section-head {
       max-width: 660px;
     }
@@ -1139,6 +1102,15 @@
       margin-top: 8px;
     }
 
+    .form-status {
+      min-height: 24px;
+      margin: 12px 0 0;
+      color: var(--mint-dark);
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
     footer {
       display: flex;
       justify-content: space-between;
@@ -1177,10 +1149,6 @@
 
       .review-summary {
         min-height: auto;
-      }
-
-      .store-map {
-        min-height: 360px;
       }
 
       .photo-stack {
