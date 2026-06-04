@@ -16,7 +16,23 @@ const pageMarkup = String.raw`
       <a href="#process">流程</a>
       <a href="#faq">须知</a>
     </nav>
-    <a class="call" href="tel:4008866120">电话预约</a>
+    <details class="quick-booking">
+      <summary class="call">预约</summary>
+      <div class="quick-booking-menu" aria-label="快捷预约方式">
+        <a href="tel:4008866120">
+          <span>电话预约</span>
+          <strong>400-886-6120</strong>
+        </a>
+        <a href="#booking">
+          <span>在线填写</span>
+          <strong>提交预约表单</strong>
+        </a>
+        <a href="#booking">
+          <span>到店信息</span>
+          <strong>10:00 - 20:00</strong>
+        </a>
+      </div>
+    </details>
   </header>
 
   <main id="top">
@@ -573,11 +589,41 @@ export default function Home() {
       return;
     }
 
-    const handleSubmit = (event: SubmitEvent) => {
+    const handleSubmit = async (event: SubmitEvent) => {
       event.preventDefault();
-      button.textContent = "已收到预约";
+      const formData = new FormData(form);
+      button.textContent = "提交中...";
       button.setAttribute("disabled", "true");
-      status.textContent = "预约信息已记录，门店会在营业时间内联系确认。";
+      status.textContent = "";
+
+      try {
+        const response = await fetch("/api/appointments", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name: formData.get("name"),
+            phone: formData.get("phone"),
+            pet: formData.get("pet"),
+            service: formData.get("service"),
+            arrivalTime: formData.get("arrivalTime"),
+            message: formData.get("message")
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to submit appointment");
+        }
+
+        button.textContent = "已收到预约";
+        status.textContent = "预约信息已记录，门店会在营业时间内联系确认。";
+        form.reset();
+      } catch {
+        button.textContent = "提交预约";
+        button.removeAttribute("disabled");
+        status.textContent = "提交失败，请稍后重试或直接电话预约。";
+      }
     };
 
     form.addEventListener("submit", handleSubmit);
