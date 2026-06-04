@@ -1,0 +1,11 @@
+.env
+.env*.local
+node_modules/
+.next/
+.netlify/
+out/
+assets/
+dist/
+build/
+*.log
+*.tsbuildinfo

@@ -30,10 +30,13 @@ function getPool() {
   }
 
   if (!globalThis.appointmentPool) {
+    const databaseUrl = new URL(connectionString);
+    databaseUrl.searchParams.delete("sslmode");
+
     globalThis.appointmentPool = new Pool({
-      connectionString,
+      connectionString: databaseUrl.toString(),
       max: 3,
-      ssl: connectionString.includes("localhost")
+      ssl: databaseUrl.hostname === "localhost" || databaseUrl.hostname === "127.0.0.1"
         ? undefined
         : { rejectUnauthorized: false }
     });
